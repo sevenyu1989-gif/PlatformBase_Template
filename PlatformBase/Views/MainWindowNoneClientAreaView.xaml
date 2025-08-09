@@ -1,0 +1,28 @@
+﻿<UserControl
+    x:Class="PlatformBase.Views.MainWindowNoneClientAreaView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opal="http://Opal.com/"
+    xmlns:viewmodels="clr-namespace:PlatformBase.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:MainWindowNoneClientAreaViewModel}"
+    d:DesignHeight="700"
+    d:DesignWidth="1280"
+    opal:ViewModelLocator.AutoWireViewModel="True"
+    mc:Ignorable="d">
+    <DockPanel LastChildFill="False">
+        <ToggleButton
+            x:Name="MenuToggleButton"
+            VerticalAlignment="Center"
+            AutomationProperties.Name="HamburgerToggleButton"
+            Command="{Binding ChangeLeftDrawerCommand}"
+            DockPanel.Dock="Left"
+            IsChecked="{Binding ToggleButtonIsChecked}"
+            Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+        <StackPanel
+            VerticalAlignment="Center"
+            DockPanel.Dock="Right"
+            Orientation="Horizontal" />
+    </DockPanel>
+</UserControl>

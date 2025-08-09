@@ -1,0 +1,18 @@
+﻿<UserControl
+    x:Class="PlatformBase.Views.LeftDrawerView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opal="http://Opal.com/"
+    xmlns:viewmodels="clr-namespace:PlatformBase.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:LeftDrawerViewModel}"
+    d:DesignHeight="700"
+    d:DesignWidth="1280"
+    opal:ViewModelLocator.AutoWireViewModel="True"
+    mc:Ignorable="d">
+    <StackPanel>
+        <TextBlock Margin="5" Text="{Binding SoftwareVersion, StringFormat=版本号:{0}}" />
+        <TextBlock Margin="5" Text="{Binding SoftwareCreateTime}" />
+    </StackPanel>
+</UserControl>
