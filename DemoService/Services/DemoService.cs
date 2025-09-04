@@ -91,5 +91,12 @@ namespace DemoService
         {
             //断开关闭连接...
         }
+
+        [ServiceCallbackWhenFrameworkInit]
+        public void TaskStart()
+        {
+            //此方法与特性可选,函数名称可自定义,但方法签名需要一致
+            //当主框架初始化完成后由主框架调用此方法开始某些任务(如轮询线程)...
+        }
     }
 }
