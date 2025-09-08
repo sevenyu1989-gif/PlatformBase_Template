@@ -7,6 +7,7 @@ using PlatformBase.Event;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -41,7 +42,7 @@ namespace PlatformBase.ViewModels
         {
             this.eventAggregator = containerProvider.Resolve<IEventAggregator>();
 
-            MainWindowTitle = $"COWAIN_{Assembly.GetExecutingAssembly().GetName().Version}_{System.IO.File.GetLastWriteTime(this.GetType().Assembly.Location):yyMMdd}";
+            MainWindowTitle = $"COWAIN_{FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion}_{System.IO.File.GetLastWriteTime(this.GetType().Assembly.Location):yyMMdd}";
             //注册打开导航栏同步事件
             eventAggregator.GetEvent<NavigateSyncDownEvent>().Subscribe(x => { LeftDrawerOpen = x.IsOpen; }, ThreadOption.UIThread, true, x => x.Fliter.Equals("NavigateSync"));
         }

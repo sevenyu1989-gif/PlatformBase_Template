@@ -24,6 +24,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="15.0.1" />
 		<PackageReference Include="MaterialDesignThemes" Version="5.2.1" />
 	</ItemGroup>
 
@@ -32,9 +33,18 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Reference Include="LogServiceInterface">
+	    <HintPath>LogServiceInterface.dll</HintPath>
+	  </Reference>
 	  <Reference Include="Opal">
 	    <HintPath>Opal.dll</HintPath>
 	  </Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="LogService.dll">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
 	</ItemGroup>
 	
 </Project>

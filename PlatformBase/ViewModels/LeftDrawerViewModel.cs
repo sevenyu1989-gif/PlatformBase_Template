@@ -3,6 +3,7 @@ using Opal.Mvvm;
 using Opal.Regions;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 
@@ -27,8 +28,7 @@ namespace PlatformBase.ViewModels
         public LeftDrawerViewModel(IContainerProvider containerProvider)
         {
             //版本号  
-            var version = Assembly.GetExecutingAssembly()?.GetName()?.Version;
-            SoftwareVersion = version?.ToString() ?? "Unknown Version";
+            SoftwareVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
             //版本编译时间  
             SoftwareCreateTime = System.IO.File.GetLastWriteTime(this.GetType().Assembly.Location).ToString();
         }
