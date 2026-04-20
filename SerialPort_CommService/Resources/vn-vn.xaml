@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+	<!-- Thông báo lỗi -->
+	<sys:String x:Key="SerialPortCommError">Lỗi</sys:String>
+	<sys:String x:Key="SerialPortCommInitException">Ngoại lệ khởi tạo dịch vụ cổng nối tiếp</sys:String>
+	<sys:String x:Key="SerialPortCommInitFail">Khởi tạo cổng nối tiếp không thành công</sys:String>
+
+	<!-- Trang gỡ lỗi -->
+	<sys:String x:Key="SerialPortDebugViewTitle">Gỡ lỗi giao tiếp cổng nối tiếp</sys:String>
+	<sys:String x:Key="ServiceInstance">Phiên bản dịch vụ</sys:String>
+	<sys:String x:Key="RefreshConfig">Làm mới cấu hình</sys:String>
+	<sys:String x:Key="Connect">Kết nối</sys:String>
+	<sys:String x:Key="Disconnect">Ngắt kết nối</sys:String>
+	<sys:String x:Key="Reconnect">Kết nối lại</sys:String>
+	<sys:String x:Key="Send">Gửi</sys:String>
+	<sys:String x:Key="ReceiveData">Nhận dữ liệu</sys:String>
+	<sys:String x:Key="Log">Nhật ký</sys:String>
+	<sys:String x:Key="Clear">Xóa</sys:String>
+	<sys:String x:Key="Connected">Đã kết nối</sys:String>
+	<sys:String x:Key="Disconnected">Chưa kết nối</sys:String>
+	<sys:String x:Key="SendDataHint">Nhập dữ liệu (hỗ trợ hex 0x hoặc ASCII)</sys:String>
+	<sys:String x:Key="SentBytes">Đã gửi: {0} byte</sys:String>
+	<sys:String x:Key="ReceivedBytes">Đã nhận: {0} byte</sys:String>
+
+</ResourceDictionary>

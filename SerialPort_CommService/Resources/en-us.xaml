@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+	<!-- Error messages -->
+	<sys:String x:Key="SerialPortCommError">Error</sys:String>
+	<sys:String x:Key="SerialPortCommInitException">Serial port service initialization exception</sys:String>
+	<sys:String x:Key="SerialPortCommInitFail">Serial port initialization failed</sys:String>
+
+	<!-- Debug page -->
+	<sys:String x:Key="SerialPortDebugViewTitle">Serial Port Communication Debug</sys:String>
+	<sys:String x:Key="ServiceInstance">Service Instance</sys:String>
+	<sys:String x:Key="RefreshConfig">Refresh Config</sys:String>
+	<sys:String x:Key="Connect">Connect</sys:String>
+	<sys:String x:Key="Disconnect">Disconnect</sys:String>
+	<sys:String x:Key="Reconnect">Reconnect</sys:String>
+	<sys:String x:Key="Send">Send</sys:String>
+	<sys:String x:Key="ReceiveData">Receive Data</sys:String>
+	<sys:String x:Key="Log">Log</sys:String>
+	<sys:String x:Key="Clear">Clear</sys:String>
+	<sys:String x:Key="Connected">Connected</sys:String>
+	<sys:String x:Key="Disconnected">Disconnected</sys:String>
+	<sys:String x:Key="SendDataHint">Enter data (supports hex 0x or ASCII)</sys:String>
+	<sys:String x:Key="SentBytes">Sent: {0} bytes</sys:String>
+	<sys:String x:Key="ReceivedBytes">Received: {0} bytes</sys:String>
+
+</ResourceDictionary>

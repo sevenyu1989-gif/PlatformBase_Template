@@ -42,7 +42,7 @@ namespace PlatformBase.ViewModels
         {
             this.eventAggregator = containerProvider.Resolve<IEventAggregator>();
 
-            MainWindowTitle = $"COWAIN_{FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion}_{System.IO.File.GetLastWriteTime(this.GetType().Assembly.Location):yyMMdd}";
+            MainWindowTitle = $"{FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion}_{System.IO.File.GetLastWriteTime(this.GetType().Assembly.Location):yyMMdd}";
             //注册打开导航栏同步事件
             eventAggregator.GetEvent<NavigateSyncDownEvent>().Subscribe(x => { LeftDrawerOpen = x.IsOpen; }, ThreadOption.UIThread, true, x => x.Fliter.Equals("NavigateSync"));
         }

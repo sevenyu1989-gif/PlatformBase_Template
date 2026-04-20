@@ -2,7 +2,7 @@
 using Opal.Mvvm;
 using Opal.Regions;
 using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
@@ -24,13 +24,36 @@ namespace PlatformBase.ViewModels
             get { return _SoftwareCreateTime; }
             set { SetProperty(ref _SoftwareCreateTime, value); }
         }
+
+        private ObservableCollection<string> _MenuItems = new ObservableCollection<string>();
+        public ObservableCollection<string> MenuItems
+        {
+            get { return _MenuItems; }
+            set { SetProperty(ref _MenuItems, value); }
+        }
         #endregion
         public LeftDrawerViewModel(IContainerProvider containerProvider)
         {
-            //版本号  
-            SoftwareVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
-            //版本编译时间  
-            SoftwareCreateTime = System.IO.File.GetLastWriteTime(this.GetType().Assembly.Location).ToString();
+            //版本号
+            var assembly = Assembly.GetExecutingAssembly().Location;
+            if (!string.IsNullOrEmpty(assembly))
+            {
+                SoftwareVersion = FileVersionInfo.GetVersionInfo(assembly).FileVersion ?? "0.0.0.0";
+            }
+            //版本编译时间
+            var assemblyLocation = this.GetType().Assembly.Location;
+            if (!string.IsNullOrEmpty(assemblyLocation))
+            {
+                SoftwareCreateTime = System.IO.File.GetLastWriteTime(assemblyLocation).ToString();
+            }
+
+            // 初始化菜单项
+            MenuItems = new ObservableCollection<string> {
+                "主页",
+                "设置",
+                "关于",
+                "调试串口"
+            };
         }
 
         public void OnNavigatedTo(NavigationContext navigationContext)

@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git push:*)",
+      "Read(///192.168.3.17/d//**)",
+      "Bash(git init:*)",
+      "Bash(bash -c \"cd //192.168.3.17/d/Seven_git && git init\")",
+      "Bash(git commit -m '补充Git仓库管理规范:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(git clone:*)",
+      "Read(//g/AI_Project/ClaudeProject/everything-claude-code-main/**)",
+      "Bash(mkdir -p \"C:/Users/Seven/.claude/rules/common\")",
+      "Bash(mkdir -p \"C:/Users/Seven/.claude/rules/csharp\")",
+      "Bash(mkdir -p \"C:/Users/Seven/.claude/rules/python\")",
+      "Read(//c/Users/Seven/.claude/rules/common/**)",
+      "Read(//c/Users/Seven/.claude/rules/csharp/**)",
+      "Read(//c/Users/Seven/.claude/rules/python/**)",
+      "Bash(mkdir -p \"C:/Users/Seven/.claude/agents\")",
+      "Bash(mkdir -p \"C:/Users/Seven/.claude/skills\")",
+      "Bash(mkdir -p \"C:/Users/Seven/.claude/hooks\")",
+      "Bash(cp -r \"G:/AI_Project/ClaudeProject/everything-claude-code-main/agents/\"* \"C:/Users/Seven/.claude/agents/\")",
+      "Bash(cp -r \"G:/AI_Project/ClaudeProject/everything-claude-code-main/skills/\"* \"C:/Users/Seven/.claude/skills/\")",
+      "Read(//c/Users/Seven/.claude/agents/**)",
+      "Read(//c/Users/Seven/.claude/skills/**)",
+      "Read(//c/Users/Seven/.claude/hooks/**)",
+      "Read(//c/Users/Seven/.claude/**)",
+      "Bash(find /g/AI_Project/OpenCodeProject/PlatformNet8/Template -name \"*.cs\" -not -path \"*/obj/*\" -not -path \"*/bin/*\" -exec wc -l {} +)"
+    ],
+    "additionalDirectories": [
+      "G:\\AI_Project\\OpenCodeProject\\PlatformNet8\\Template"
+    ]
+  }
+}

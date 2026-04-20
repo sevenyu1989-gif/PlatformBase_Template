@@ -26,6 +26,7 @@
 	<ItemGroup>
 		<PackageReference Include="AutoMapper" Version="15.0.1" />
 		<PackageReference Include="MaterialDesignThemes" Version="5.2.1" />
+		<PackageReference Include="ValueConverters.Annotations" Version="3.1.22" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -33,11 +34,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Reference Include="LogServiceInterface">
-	    <HintPath>LogServiceInterface.dll</HintPath>
-	  </Reference>
+	  <ProjectReference Include="..\LogService\LogService.csproj" />
+	  <ProjectReference Include="..\SerialPort_CommInterface\SerialPort_CommInterface.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <Reference Include="Opal">
 	    <HintPath>Opal.dll</HintPath>
+	  </Reference>
+	  <Reference Include="ValueConverters">
+	    <HintPath>F:\Users\.nuget\packages\valueconverters\3.1.22\lib\net8.0-windows7\ValueConverters.dll</HintPath>
 	  </Reference>
 	</ItemGroup>
 

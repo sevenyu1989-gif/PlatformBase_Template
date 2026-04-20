@@ -4,12 +4,83 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:opal="http://Opal.com/"
+    xmlns:vc="clr-namespace:ValueConverters;assembly=ValueConverters"
     d:DesignHeight="700"
     d:DesignWidth="1280"
     opal:ViewModelLocator.AutoWireViewModel="True"
     mc:Ignorable="d">
-    <Grid>
-        <TextBlock Text="Index" />
+    <UserControl.Resources>
+        <vc:BoolToStyleConverter
+            x:Key="BoolToStyleConverter"
+            FalseValue="{StaticResource MaterialDesignFlatLightBgButton}"
+            TrueValue="{StaticResource MaterialDesignOutlinedDarkButton}" />
+        <vc:BoolToVisibilityConverter
+            x:Key="BoolToVisibilityConverter"
+            FalseValue="Visible"
+            TrueValue="Collapsed" />
+    </UserControl.Resources>
+
+    <Grid Margin="12,5,12,5">
+        <!--<TextBlock Text="Index" />-->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Grid >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ItemsControl ItemsSource="{Binding SettingMenuBars}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel IsItemsHost="True" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button
+                            Margin="0,0,5,5"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ItemsControl, AncestorLevel=1}}"
+                            CommandParameter="{Binding}"
+                            Style="{Binding IsShow, Converter={StaticResource BoolToStyleConverter}, Mode=OneWay}"
+                            ToolTip="{Binding Title}">  
+                            <Button.Content>
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                    <md:PackIcon
+                            Margin="0,0,2,0"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource MaterialDesign.Brush.Primary.Dark}"
+                            Kind="{Binding Icon, Mode=OneWay}" />
+                                    <TextBlock
+                            Margin="2,0,0,0"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource MaterialDesign.Brush.Primary.Dark}"
+                            Text="{Binding Title, Mode=OneWay}"
+                            Visibility="{Binding ElementName=thumbnailBtn, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+                            </Button.Content>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ToggleButton
+                x:Name="thumbnailBtn"
+                Grid.Column="1"
+                Margin="0,2,-6,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                md:ToggleButtonAssist.OnContent="{md:PackIcon Kind=FormatIndentIncrease,
+                                                              Size=26}"
+                Background="Transparent"
+                Content="{md:PackIcon Kind=FormatIndentDecrease,
+                                      Size=26}"
+                Foreground="#9e9e9e"
+                Style="{StaticResource MaterialDesignActionToggleButton}" />    
+        </Grid>
+        <ContentControl Grid.Row="1" opal:RegionManager.RegionName="SettingViewRegion" />
     </Grid>
 </UserControl>

@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+	<!-- 错误信息 -->
+	<sys:String x:Key="SerialPortCommError">错误</sys:String>
+	<sys:String x:Key="SerialPortCommInitException">初始化串口服务异常</sys:String>
+	<sys:String x:Key="SerialPortCommInitFail">串口初始化失败</sys:String>
+
+	<!-- 调试页面 -->
+	<sys:String x:Key="SerialPortDebugViewTitle">串口通信调试</sys:String>
+	<sys:String x:Key="ServiceInstance">服务实例</sys:String>
+	<sys:String x:Key="RefreshConfig">刷新配置</sys:String>
+	<sys:String x:Key="Connect">连接</sys:String>
+	<sys:String x:Key="Disconnect">断开</sys:String>
+	<sys:String x:Key="Reconnect">重连</sys:String>
+	<sys:String x:Key="Send">发送</sys:String>
+	<sys:String x:Key="ReceiveData">接收数据</sys:String>
+	<sys:String x:Key="Log">日志</sys:String>
+	<sys:String x:Key="Clear">清空</sys:String>
+	<sys:String x:Key="Connected">已连接</sys:String>
+	<sys:String x:Key="Disconnected">未连接</sys:String>
+	<sys:String x:Key="SendDataHint">输入数据（支持十六进制 0x 或 ASCII）</sys:String>
+	<sys:String x:Key="SentBytes">已发送：{0} 字节</sys:String>
+	<sys:String x:Key="ReceivedBytes">已接收：{0} 字节</sys:String>
+
+</ResourceDictionary>

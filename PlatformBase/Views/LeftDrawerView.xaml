@@ -6,11 +6,11 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opal="http://Opal.com/"
     xmlns:viewmodels="clr-namespace:PlatformBase.ViewModels"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     d:DataContext="{d:DesignInstance Type=viewmodels:LeftDrawerViewModel}"
     d:DesignHeight="700"
-    d:DesignWidth="1280"
     opal:ViewModelLocator.AutoWireViewModel="True"
-    mc:Ignorable="d">
+    mc:Ignorable="d" Width="708">
     <StackPanel>
         <TextBlock Margin="5" Text="{Binding SoftwareVersion, StringFormat=版本号:{0}}" />
         <TextBlock Margin="5" Text="{Binding SoftwareCreateTime}" />
